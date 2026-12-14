@@ -2,6 +2,8 @@
 
 Laboratorio educativo en español para resolver **dP/dt = kP**, calcular **k = ln(P(t₁)/P₀) / t₁** y explorar **P(t) = P₀eᵏᵗ**.
 
+[**Abrir EDO Lab**](https://edo-primer-orden-lab.vercel.app/) · [Ir a las mediciones](https://edo-primer-orden-lab.vercel.app/#modelo)
+
 ## Dos mediciones, dos predicciones
 
 Con 100 al inicio y 200 al cabo de cinco horas, ambas curvas encajan en las mediciones. A las 2,5 horas, la recta da 150 y la exponencial da √(100 × 200) ≈ 141,42. Mueve el cursor para compararlas en el intervalo observado. Para distinguir los modelos hace falta información adicional.
