@@ -2,6 +2,12 @@
 
 Laboratorio educativo en español para resolver **dP/dt = kP**, calcular **k = ln(P(t₁)/P₀) / t₁** y explorar **P(t) = P₀eᵏᵗ**.
 
+## Dos mediciones, dos predicciones
+
+Con 100 al inicio y 200 al cabo de cinco horas, ambas curvas encajan en las mediciones. A las 2,5 horas, la recta da 150 y la exponencial da √(100 × 200) ≈ 141,42. Mueve el cursor para compararlas en el intervalo observado. Para distinguir los modelos hace falta información adicional.
+
+La vista calcula la altura con `expm1(x * log1p(r)) / r`. Aquí `r` es la amplitud dividida por la menor medida y `x` avanza desde la menor hacia la mayor. Así se conserva la escala de la curva incluso con valores próximos. Los controles originales de extrapolación se mantienen en la tabla y la gráfica de la solución.
+
 ## Ejecutar el proyecto
 
 Requiere Node.js 22.12 o posterior; se verificó con Node.js 24.
@@ -70,27 +76,8 @@ El tema se guarda localmente cuando el navegador permite almacenamiento. Los dat
 
 La gráfica se implementa con SVG nativo para evitar otra dependencia de visualización. Las animaciones utilizan CSS y `requestAnimationFrame`.
 
-## GitHub y Vercel
+## Publicación
 
-Destino solicitado: https://github.com/andrsbv/edo-primer-orden-lab
+[Repositorio](https://github.com/andrsbv/edo-primer-orden-lab) · El proyecto usa Vite y genera el sitio estático en `dist/`. El archivo `vercel.json` configura las pruebas antes de compilar. La aplicación está pensada para la raíz de un dominio.
 
-El código de esta entrega está preparado para ese repositorio. **No se ha confirmado una publicación en GitHub ni un despliegue en Vercel:** la conexión de GitHub no tenía acceso al repositorio y Vercel devolvió 403 para el equipo del propietario. No existe una URL de producción confirmada en esta entrega.
-
-Cuando los accesos estén habilitados, incorpora estos archivos en la raíz de la rama `main`. Si el repositorio ya contiene código, revísalo y conserva los archivos pertinentes antes de integrar esta versión; no es necesario reemplazar el historial ni forzar una subida.
-
-Para desplegar desde el panel de Vercel:
-
-1. Crea un proyecto importando `andrsbv/edo-primer-orden-lab` desde GitHub.
-2. Usa la raíz del repositorio como **Root Directory** y selecciona **Vite**.
-3. **Install Command:** `npm ci`.
-4. **Build Command:** `npm run build`.
-5. **Output Directory:** `dist`.
-6. Usa Node.js 24.x y la rama `main` para producción.
-7. No agregues variables de entorno. Pulsa **Deploy** y espera el estado **Ready**.
-8. Abre la URL real que Vercel asigne y prueba los dos ejemplos, las descargas y la recarga de página.
-
-`vercel.json` incorpora la configuración de compilación y encabezados básicos. Toda la navegación de la aplicación usa anclas dentro de `/`; no requiere rutas de servidor ni redirecciones SPA. La integración de Git de Vercel podrá volver a desplegar los cambios de `main` después de quedar conectada.
-
-## Verificación realizada
-
-Consulta `VERIFICACION.md` para distinguir las comprobaciones ejecutadas de las pendientes de publicación. Las pruebas reducen el riesgo de fallos; no representan una garantía universal de ausencia de bugs en todos los navegadores y dispositivos.
+[Pruebas y alcance de la verificación](VERIFICACION.md)

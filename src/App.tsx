@@ -6,7 +6,6 @@ import {
   CodeXml,
   Moon,
   Sun,
-  FlaskConical,
 } from "lucide-react";
 import { DataForm } from "./components/DataForm";
 import { ModelPicker } from "./components/ModelPicker";
@@ -15,8 +14,8 @@ import { SolutionSteps } from "./components/SolutionSteps";
 import { ValueTable } from "./components/ValueTable";
 import { Bacteria } from "./components/Bacteria";
 import { PopulationChart } from "./components/PopulationChart";
-import { SectionTitle } from "./components/SectionTitle";
 import { Formula } from "./components/Formula";
+import { IntervalPlot } from "./components/IntervalPlot";
 import {
   defaultHorizon,
   solve,
@@ -73,8 +72,9 @@ export default function App() {
   const [solutionId, setSolutionId] = useState(0);
   const [theme, setTheme] = useState(() => {
     try {
-      // Oscuro por defecto. Respetar una preferencia clara elegida previamente.
-      return localStorage.getItem("edo-theme") === "light" ? "light" : "dark";
+      const saved = localStorage.getItem("edo-theme");
+      if (saved === "dark" || saved === "light") return saved;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     } catch {
       return "dark";
     }
@@ -88,6 +88,7 @@ export default function App() {
       /* Theme remains usable when browser storage is disabled. */
     }
   };
+  const preview = solve(input, kind);
   const invalidate = () => {
     setModel(null);
     setErrors({});
@@ -98,6 +99,11 @@ export default function App() {
     if (result.model) {
       setModel(result.model);
       setSolutionId((value) => value + 1);
+      requestAnimationFrame(() => {
+        const solution = document.getElementById("solucion");
+        solution?.focus({ preventScroll: true });
+        solution?.scrollIntoView({ block: "start" });
+      });
     } else {
       setModel(null);
       const first = Object.keys(result.errors)[0];
@@ -119,7 +125,7 @@ export default function App() {
             <span className="brand-label">ECOTEC</span>
           </span>
           <span className="brand-divider" />
-          <span className="brand-subtitle">LABORATORIO INTERACTIVO DE ECUACIONES DIFERENCIALES</span>
+          <span className="brand-subtitle">ECUACIONES DIFERENCIALES</span>
         </a>
         <nav aria-label="Navegación principal">
           <a className="nav-active" href="#laboratorio">
@@ -141,112 +147,29 @@ export default function App() {
         </button>
       </header>
       <main id="contenido">
-        <section className="hero">
-          <div className="hero-main">
-            <div className="eyebrow hero-eyebrow">
-              <span className="green-dot" />
-              UN LABORATORIO ECOTEC DE GRANDES IDEAS
-            </div>
-            <h1>
-              Lo que cambia,
-              <br />
-              se puede <span>entender.</span>
-            </h1>
-            <p>
-              Aprende, resuelve y visualiza ecuaciones diferenciales de primer
-              orden. De los datos a la vida, paso a paso.
-            </p>
-            <div className="hero-tags">
-              <span>
-                <Check size={14} />
-                Resolución guiada
-              </span>
-              <span>
-                <Check size={14} />
-                Simulación en tiempo real
-              </span>
-              <span>
-                <Check size={14} />
-                100% interactivo
-              </span>
-            </div>
-          </div>
-          <div className="hero-note">
-            <span className="note-top">
-              EL LENGUAJE DEL CAMBIO<span>01 / EDO</span>
-            </span>
-            <Formula math={"\\frac{dP}{dt}=kP"} block />
-            <p>
-              La velocidad de cambio
-              <br />
-              depende de lo que hay.
-            </p>
-            <div className="note-bottom">
-              <span className="tiny-bacteria" />
-              <span>OBSERVAR. MODELAR. COMPRENDER.</span>
-            </div>
-          </div>
-        </section>
-        <div className="lab-heading" id="laboratorio">
+        <section className="notebook" id="laboratorio">
           <div>
-            <span className="eyebrow">TU ESPACIO DE EXPLORACIÓN</span>
-            <h2>Crecimiento y decrecimiento exponencial</h2>
+            <h1>Cambio exponencial</h1>
+            <p>Elige la dirección del cambio y escribe dos mediciones. Ajusta el tiempo para comparar las predicciones.</p>
           </div>
-          <span className="lab-badge">
-            <FlaskConical size={15} />
-            Laboratorio 01
-          </span>
-        </div>
-        <div className="progress-nav" aria-label="Etapas del ejercicio">
-          {[
-            ["01", "Modelo", "#modelo"],
-            ["02", "Datos", "#datos"],
-            ["03", "Desarrollo", "#desarrollo"],
-            ["04", "Tabla", "#tabla"],
-            ["05", "Simulación", "#simulacion"],
-            ["06", "Gráfica", "#grafica"],
-          ].map(([num, title, href], i) =>
-            i < 2 || model ? (
-              <a
-                key={num}
-                href={href}
-                className={i < 2 || model ? "available" : ""}
-              >
-                <span>{num}</span>
-                {title}
-              </a>
-            ) : (
-              <span className="stage-disabled" key={num}>
-                <span>{num}</span>
-                {title}
-              </span>
-            ),
-          )}
-        </div>
-        <section id="modelo" className="model-section">
-          <SectionTitle
-            number="01"
-            title="¿Qué quieres explorar?"
-            subtitle="Elige el comportamiento de tu sistema."
-          />
-          <ModelPicker
-            kind={kind}
-            onChange={(next) => {
-              if (next !== kind) {
+          <Formula math={"\\frac{dP}{dt}=kP"} block />
+        </section>
+        <section className="workspace-grid" aria-label="Ajuste a dos mediciones">
+          <div id="modelo">
+            <ModelPicker
+              kind={kind}
+              onChange={(next) => {
+                if (next === kind) return;
+                // Switch the built-in examples together. Keep custom observations.
+                if (input.p0 === "100" && input.t1 === "5" && input.unit === "h"
+                  && input.p1 === (kind === "growth" ? "200" : "50")) {
+                  setInput({ ...input, p1: next === "growth" ? "200" : "50" });
+                }
                 setKind(next);
                 invalidate();
-              }
-            }}
-          />
-        </section>
-        <section id="datos" className="section-block">
-          <SectionTitle
-            number="02"
-            title="Construye tu modelo"
-            subtitle="Tres datos son suficientes para encontrar la constante k."
-          />
-          <div className="workspace-grid">
-            <div className="panel">
+              }}
+            />
+            <div id="datos">
               <DataForm
                 input={input}
                 errors={errors}
@@ -271,34 +194,44 @@ export default function App() {
                 }}
               />
             </div>
-            <div className="panel output-panel">
-              <Results model={model} kind={kind} />
-            </div>
           </div>
-          {model && (
+          <div className="output-panel">
+            {preview.model ? (
+              <IntervalPlot model={preview.model} />
+            ) : (
+              <div className="missing-input">
+                <h2>Faltan datos para trazar la curva</h2>
+                <p>{Object.values(preview.errors)[0]}</p>
+                <p>Para {kind === "growth" ? "crecer, la segunda medida debe superar la inicial." : "decrecer, la segunda medida debe ser menor que la inicial."}</p>
+              </div>
+            )}
+          </div>
+        </section>
+        {model && (
+          <section id="solucion" className="solved" aria-label="Solución" tabIndex={-1}>
             <div className="solution-ready">
               <Check size={16} />
-              Tu modelo está listo. Sigue abajo para ver el desarrollo, la tabla
-              y la simulación.
-              <a href="#desarrollo">
-                Ver solución
-                <ArrowUpRight size={15} />
-              </a>
+              Modelo ajustado
+              <a href="#desarrollo">Ver solución <ArrowUpRight size={15} /></a>
             </div>
-          )}
-        </section>
+            <Results model={model} />
+            <div className="jump-list" role="navigation" aria-label="Resultados del ejercicio">
+              <a href="#desarrollo">Desarrollo</a>
+              <a href="#tabla">Tabla</a>
+              <a href="#simulacion">Simulación</a>
+              <a href="#grafica">Gráfica</a>
+              <a href="#modelo">Editar medidas</a>
+            </div>
+          </section>
+        )}
         {model && <ModelWorkspace key={solutionId} model={model} />}
         <section id="guia" className="guide">
           <div>
             <span className="eyebrow">
               <BookOpen size={15} />
-              ANTES DE GENERALIZAR
+              GUÍA DEL MODELO
             </span>
-            <h2>
-              Un modelo sencillo.
-              <br />
-              Una idea poderosa.
-            </h2>
+            <h2>¿Cuándo tiene sentido usar esta ecuación?</h2>
           </div>
           <div className="guide-content">
             <p>
@@ -331,7 +264,7 @@ export default function App() {
               <p>
                 k es la tasa de cambio relativa continua, expresada en unidades
                 de tiempo inversas. No es exactamente el porcentaje discreto por
-                intervalo: ese porcentaje es 100(eᵏ − 1) para una unidad de
+                intervalo. Ese porcentaje es 100(eᵏ − 1) para una unidad de
                 tiempo. e ≈ 2,71828 es la base del logaritmo natural.
               </p>
             </details>
@@ -361,7 +294,7 @@ export default function App() {
             <strong>Desarrollado por Erick Castro</strong>
           </div>
         </div>
-        <p>Hecho para aprender, experimentar y descubrir.</p>
+        <a href="#modelo">Volver a las mediciones ↑</a>
         <a
           href="https://github.com/andrsbv/edo-primer-orden-lab"
           target="_blank"

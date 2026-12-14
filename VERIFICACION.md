@@ -1,6 +1,13 @@
 # Verificación de EDO Lab
 
-Fecha: 26 de octubre de 2026.
+## Comparación interactiva del 14 de diciembre de 2026
+
+- Pasaron las 46 pruebas de `npm test`, la verificación de tipos y la compilación de producción con `npm run build`.
+- El control del intervalo se comprobó en Chromium a 320, 390, 768, 1024 y 1320 píxeles de ancho. Se probaron el punto medio, los extremos, el cambio de modo, los datos inválidos, la limpieza de resultados y la edición del ejemplo.
+- Se comparó la curva en 101 posiciones de cada uno de cinco pares de medidas con la solución calculada desde la tasa `k`. Las comprobaciones incluyen datos separados por 200 órdenes de magnitud y valores consecutivos en coma flotante.
+- Se evaluó la compilación local. La comprobación no abarca dispositivos físicos ni otras familias de navegadores.
+
+## Registro anterior del 26 de octubre de 2026
 
 ## Comprobaciones ejecutadas
 
@@ -29,11 +36,3 @@ Fecha: 26 de octubre de 2026.
 - No se completó una verificación interactiva del tema oscuro ni de su persistencia tras recargar.
 - Los registros capturados contenían errores de una extensión del navegador (`chrome-extension://...`), no errores de ejecución de EDO Lab.
 - No se validó una URL de producción, porque no fue posible autorizar desde esta sesión el equipo de Vercel ni acceder al repositorio de GitHub indicado.
-
-## Antes de dar por finalizada la publicación
-
-1. Habilitar acceso de la conexión GitHub al repositorio `andrsbv/edo-primer-orden-lab`.
-2. Autorizar el equipo correcto de Vercel.
-3. Revisar cualquier contenido existente del repositorio, incorporar esta versión y publicar un commit normal en `main`.
-4. Desplegar ese commit y comprobar el estado `READY`.
-5. Abrir la URL de producción, resolver ambos ejemplos, probar el tema oscuro, recargar y descargar CSV/PNG.

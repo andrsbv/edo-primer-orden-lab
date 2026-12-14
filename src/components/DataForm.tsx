@@ -53,8 +53,7 @@ export function DataForm({
     >
       <div className="panel-heading">
         <div>
-          <span className="eyebrow">CONDICIONES INICIALES</span>
-          <h3>Introduce tus datos</h3>
+          <h2>Mediciones</h2>
         </div>
         <button
           type="button"
@@ -114,7 +113,7 @@ export function DataForm({
           ))}
         </select>
         <small>
-          Cambiar la unidad reinterpreta los datos; no los convierte.
+          La unidad cambia sin convertir los valores.
         </small>
       </div>
       {errors.general && (

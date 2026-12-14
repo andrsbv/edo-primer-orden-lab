@@ -2,81 +2,11 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   CircleCheck,
-  Lightbulb,
 } from "lucide-react";
 import { Formula } from "./Formula";
-import { format, tex, type Model, type ModelKind } from "../lib/model";
+import { format, tex, type Model } from "../lib/model";
 
-export function Results({
-  model,
-  kind,
-}: {
-  model: Model | null;
-  kind: ModelKind;
-}) {
-  if (!model)
-    return (
-      <div className="empty-result">
-        <div className="empty-visual">
-          <svg viewBox="0 0 380 160" aria-hidden="true">
-            <defs>
-              <pattern
-                id="dots"
-                width="16"
-                height="16"
-                patternUnits="userSpaceOnUse"
-              >
-                <circle r="1" fill="currentColor" cx="1" cy="1" />
-              </pattern>
-            </defs>
-            <rect width="380" height="160" fill="url(#dots)" opacity=".17" />
-            <path
-              d="M28 135H355M42 148V15"
-              fill="none"
-              stroke="currentColor"
-              opacity=".3"
-            />
-            <path
-              d={
-                kind === "growth"
-                  ? "M42 128C196 128 289 102 333 24"
-                  : "M42 24C70 105 180 128 333 128"
-              }
-              className="intro-curve"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-            />
-            <text x="350" y="153" fill="currentColor" fontSize="12">
-              t
-            </text>
-            <text x="19" y="22" fill="currentColor" fontSize="12">
-              P
-            </text>
-          </svg>
-        </div>
-        <span className="eyebrow">DE LOS DATOS AL MODELO</span>
-        <h3>
-          Un cambio. Una ecuación.
-          <br />
-          Muchas posibilidades.
-        </h3>
-        <p>
-          Con una cantidad inicial y una observación, encuentra la ley que
-          describe cómo evoluciona tu sistema.
-        </p>
-        <div className="empty-equation">
-          <Formula math={"P(t)=P_0 e^{kt}"} />
-        </div>
-        <div className="hint">
-          <Lightbulb size={18} />
-          <span>
-            Usa el ejemplo o introduce tus valores y pulsa{" "}
-            <strong>Resolver ecuación</strong>.
-          </span>
-        </div>
-      </div>
-    );
+export function Results({ model }: { model: Model }) {
   const growth = model.k > 0;
   const characteristic = Math.log(2) / Math.abs(model.k);
   return (
@@ -92,11 +22,11 @@ export function Results({
       </div>
       <p className="result-interpretation">
         {growth
-          ? "La cantidad aumenta: su tasa de cambio es positiva y proporcional a la población."
-          : "La cantidad disminuye: su tasa de cambio es negativa y proporcional a lo que queda."}
+          ? "La cantidad aumenta en proporción a su valor actual."
+          : "La cantidad disminuye en proporción a lo que queda."}
       </p>
       <div className="particular">
-        <span className="eyebrow">TU SOLUCIÓN PARTICULAR</span>
+        <span className="eyebrow">SOLUCIÓN PARTICULAR</span>
         <Formula
           math={`P(t)\\approx ${tex(model.p0)}\\,e^{(${tex(model.k, 10)})t}`}
           block
